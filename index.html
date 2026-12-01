@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAKAN JOSJIS – Delicious Meals Made with Heart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bevan&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#34456e; --navy-d:#26335a; --cream:#f3efe4; --paper:#fffdf7;
+  --yolk:#f2b134; --yolk-d:#d99a1f; --ink:#26304a; --muted:#6b7490;
+  --line:#e2dccb; --red:#c0453a; --green:#2f7d57;
+  --display:'Bevan','Rockwell','Georgia',serif; --body:'Nunito','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.5;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yolk);outline-offset:2px}
+
+/* Header */
+header{background:var(--navy);color:var(--cream);text-align:center;padding:28px 16px 34px;position:relative}
+header::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;
+  background:radial-gradient(circle at 50% 0,var(--navy) 12px,transparent 12.5px) 0 0/28px 14px repeat-x}
+.brand{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.logo{width:64px;height:64px;border-radius:50%;border:3px solid var(--cream);display:grid;place-items:center;font-size:30px;background:var(--navy-d)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2rem,7vw,3.4rem);letter-spacing:.04em;line-height:1.1;text-shadow:3px 3px 0 var(--navy-d)}
+.tagline{font-style:italic;font-weight:600;margin-top:6px;opacity:.9;font-size:1.05rem}
+.top-actions{position:absolute;top:10px;right:12px}
+.link-btn{background:transparent;border:1.5px solid rgba(243,239,228,.5);color:var(--cream);border-radius:999px;padding:5px 14px;font-size:.85rem;font-weight:700}
+.link-btn:hover{background:rgba(255,255,255,.12)}
+
+/* Layout */
+.wrap{max-width:1180px;margin:0 auto;padding:36px 16px 120px;display:grid;gap:28px}
+@media(min-width:960px){.wrap{grid-template-columns:1fr 360px;padding-bottom:48px}}
+.search{position:relative;margin-bottom:8px}
+.search input{width:100%;padding:13px 16px 13px 44px;border:2px solid var(--line);border-radius:14px;background:var(--paper);font-size:1rem}
+.search input:focus{border-color:var(--navy);outline:none}
+.search span{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:1.1rem}
+h2{font-family:var(--display);font-weight:400;font-size:1.6rem;color:var(--navy);margin:24px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+
+/* Menu cards */
+.card{background:var(--paper);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:130px;display:grid;place-items:center;font-size:58px;background:#ece6d3;position:relative}
+.card.drink .thumb{background:#dfe5f1}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-weight:800;font-size:.75rem;padding:3px 10px;border-radius:999px;z-index:1}
+.card.out .thumb{filter:grayscale(1);opacity:.6}
+.card.out .name{color:var(--muted)}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.name{font-weight:800;font-size:1.05rem}
+.price{color:var(--navy);font-weight:700}
+.add{margin-top:auto;padding:9px;border:0;border-radius:12px;background:var(--yolk);font-weight:800;color:#3a2a00;transition:background .15s}
+.add:hover{background:var(--yolk-d)}
+.add:disabled{background:#d7d3c6;color:#8b8776;cursor:not-allowed}
+.empty{padding:28px;text-align:center;color:var(--muted);background:var(--paper);border:2px dashed var(--line);border-radius:16px}
+
+/* Cart */
+#cart{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+@media(min-width:960px){#cart{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}.fab,.close{display:none!important}}
+@media(max-width:959px){
+  #cart{position:fixed;left:0;right:0;bottom:0;z-index:20;border-radius:20px 20px 0 0;max-height:85vh;overflow:auto;
+    transform:translateY(105%);transition:transform .25s ease;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+  #cart.open{transform:none}
+}
+.cart-head{display:flex;justify-content:space-between;align-items:center}
+.cart-head h3{font-family:var(--display);font-weight:400;font-size:1.35rem;color:var(--navy)}
+.close{background:none;border:0;font-size:1.5rem;line-height:1}
+.line{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.line .n{font-weight:800}
+.line .s{color:var(--muted);font-size:.9rem}
+.qty{display:flex;align-items:center;gap:6px;grid-row:1/3;grid-column:2}
+.qty button{width:30px;height:30px;border-radius:50%;border:2px solid var(--navy);background:#fff;font-weight:800;color:var(--navy)}
+.qty button:hover{background:var(--navy);color:#fff}
+.qty .del{border-color:var(--red);color:var(--red);font-size:.85rem}
+.qty .del:hover{background:var(--red);color:#fff}
+.qty b{min-width:20px;text-align:center}
+.total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:800;padding-top:4px}
+.total span:last-child{color:var(--navy)}
+label.f{display:grid;gap:4px;font-size:.85rem;font-weight:700;color:var(--muted)}
+input[type=text],input[type=number],input[type=url],input[type=tel],select{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff}
+input:focus,select:focus{border-color:var(--navy);outline:none}
+.order{padding:13px;border:0;border-radius:14px;background:var(--green);color:#fff;font-weight:800;font-size:1.05rem}
+.order:hover{background:#25674a}
+.order:disabled{background:#c9c5b6;cursor:not-allowed}
+.hint{font-size:.8rem;color:var(--muted)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:15;border:0;border-radius:999px;background:var(--navy);color:#fff;padding:13px 20px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.fab i{font-style:normal;background:var(--yolk);color:#3a2a00;border-radius:999px;padding:1px 9px;margin-left:6px}
+
+/* Seller */
+#seller{grid-column:1/-1;background:var(--paper);border:2px solid var(--navy);border-radius:20px;padding:20px;display:none}
+#seller.show{display:block}
+#seller h2{margin-top:0}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end;margin-bottom:18px}
+.primary{padding:11px 18px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:800}
+.primary:hover{background:var(--navy-d)}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.mrow .t{font-weight:800}
+.mrow .t small{color:var(--muted);font-weight:600}
+.mctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mctl input{width:110px;padding:7px 10px}
+.stat{border:0;border-radius:999px;padding:7px 14px;font-weight:800;color:#fff}
+.stat.ok{background:var(--green)} .stat.no{background:var(--red)}
+.ghost{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font-weight:700}
+.ghost.danger{color:var(--red);border-color:#e7c3be}
+.seller-foot{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);padding:0 16px 40px;font-size:.9rem}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;z-index:50;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-actions"><button class="link-btn" id="sellerToggle" aria-expanded="false">Mode Penjual</button></div>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">🍴</div>
+    <h1>MAKAN JOSJIS</h1>
+  </div>
+  <p class="tagline">Delicious Meals Made with Heart</p>
+</header>
+
+<main class="wrap">
+  <section>
+    <div class="search"><span aria-hidden="true">🔍</span>
+      <input type="search" id="q" placeholder="Cari menu, misalnya &quot;nasi&quot; atau &quot;kopi&quot;" aria-label="Cari menu">
+    </div>
+    <div id="menuArea"></div>
+  </section>
+
+  <aside id="cart" aria-label="Keranjang belanja">
+    <div class="cart-head"><h3>Keranjang</h3><button class="close" id="closeCart" aria-label="Tutup keranjang">×</button></div>
+    <div id="cartItems"></div>
+    <div class="total"><span>Total</span><span id="total">Rp 0</span></div>
+    <label class="f">Nomor WhatsApp penjual
+      <input type="tel" id="wa" inputmode="tel" placeholder="Contoh: 081234567890">
+    </label>
+    <button class="order" id="orderBtn">Pesan Sekarang</button>
+    <p class="hint">Pesanan akan dikirim lewat WhatsApp. Nomor tersimpan otomatis di perangkat ini.</p>
+  </aside>
+
+  <section id="seller" aria-label="Halaman penjual">
+    <h2>Halaman Penjual</h2>
+    <form class="form" id="addForm">
+      <label class="f">Nama menu<input type="text" id="fName" required maxlength="40" placeholder="Mie Ayam"></label>
+      <label class="f">Kategori
+        <select id="fCat"><option value="makanan">Makanan</option><option value="minuman">Minuman</option></select>
+      </label>
+      <label class="f">Harga (Rp)<input type="number" id="fPrice" required min="0" step="500" placeholder="5000"></label>
+      <label class="f">Tautan gambar (opsional)<input type="url" id="fImg" placeholder="https://..."></label>
+      <button class="primary" type="submit">Tambah menu</button>
+    </form>
+    <div id="manage"></div>
+    <div class="seller-foot"><button class="ghost danger" id="resetAll">Kembalikan menu awal</button></div>
+  </section>
+</main>
+
+<footer>© MAKAN JOSJIS · Dibuat dengan sepenuh hati</footer>
+
+<button class="fab" id="fab">Keranjang <i id="fabCount">0</i></button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  const KEY = {menu:'josjis_menu_v1', cart:'josjis_cart_v1', wa:'josjis_wa_v1'};
+  const DEFAULT_MENU = [
+    {id:'m1',name:'Nasi Geprek',cat:'makanan',price:5000,img:'',emoji:'🍗',ok:true},
+    {id:'m2',name:'Nasi Goreng',cat:'makanan',price:5000,img:'',emoji:'🍳',ok:true},
+    {id:'m3',name:'Spaghetti',cat:'makanan',price:5000,img:'',emoji:'🍝',ok:true},
+    {id:'m4',name:'Roti Pizza',cat:'makanan',price:5000,img:'',emoji:'🍕',ok:true},
+    {id:'m5',name:'Risoles',cat:'makanan',price:5000,img:'',emoji:'🌯',ok:true},
+    {id:'m6',name:'Es Cendol',cat:'minuman',price:5000,img:'',emoji:'🍧',ok:true},
+    {id:'m7',name:'Es Teh Manis',cat:'minuman',price:5000,img:'',emoji:'🧋',ok:true},
+    {id:'m8',name:'Kopi Susu',cat:'minuman',price:5000,img:'',emoji:'☕',ok:true}
+  ];
+  const $ = id => document.getElementById(id);
+  const rp = n => 'Rp ' + Number(n).toLocaleString('id-ID');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function read(k, fallback){
+    try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; }
+  }
+  function write(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+  let menu = read(KEY.menu, null) || DEFAULT_MENU.map(m => ({...m}));
+  let cart = read(KEY.cart, {});
+  let wa = read(KEY.wa, '');
+  let query = '';
+
+  const save = () => { write(KEY.menu, menu); write(KEY.cart, cart); write(KEY.wa, wa); };
+  function toast(msg){
+    const t = $('toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1800);
+  }
+
+  /* ---------- Menu ---------- */
+  function cardHTML(m){
+    const img = m.img ? `<img src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy" onerror="this.remove()">` : '';
+    return `<article class="card ${m.cat==='minuman'?'drink':''} ${m.ok?'':'out'}">
+      <div class="thumb"><span aria-hidden="true">${m.emoji || (m.cat==='minuman'?'🥤':'🍽️')}</span>${img}${m.ok?'':'<span class="badge">Habis</span>'}</div>
+      <div class="info"><div class="name">${esc(m.name)}</div><div class="price">${rp(m.price)}</div>
+      <button class="add" data-add="${m.id}" ${m.ok?'':'disabled'}>${m.ok?'Tambah':'Habis'}</button></div>
+    </article>`;
+  }
+  function renderMenu(){
+    const q = query.trim().toLowerCase();
+    const list = menu.filter(m => m.name.toLowerCase().includes(q));
+    const sec = (title, cat) => {
+      const items = list.filter(m => m.cat === cat);
+      if(!items.length) return '';
+      return `<h2>${title}</h2><div class="grid">${items.map(cardHTML).join('')}</div>`;
+    };
+    $('menuArea').innerHTML = list.length
+      ? sec('Makanan','makanan') + sec('Minuman','minuman')
+      : `<div class="empty">Menu "${esc(query)}" tidak ditemukan. Coba kata lain, ya.</div>`;
+  }
+
+  /* ---------- Cart ---------- */
+  function cartLines(){
+    return Object.keys(cart).map(id => {
+      const m = menu.find(x => x.id === id);
+      return m && m.ok ? {m, qty:cart[id]} : null;
+    }).filter(Boolean);
+  }
+  function renderCart(){
+    // buang item yang sudah tidak tersedia
+    Object.keys(cart).forEach(id => { const m = menu.find(x => x.id===id); if(!m || !m.ok || cart[id] < 1) delete cart[id]; });
+    const lines = cartLines();
+    const total = lines.reduce((s,l) => s + l.m.price * l.qty, 0);
+    const count = lines.reduce((s,l) => s + l.qty, 0);
+    $('cartItems').innerHTML = lines.length ? lines.map(({m,qty}) => `
+      <div class="line">
+        <div class="n">${esc(m.name)}</div>
+        <div class="qty">
+          <button data-dec="${m.id}" aria-label="Kurangi ${esc(m.name)}">−</button><b>${qty}</b>
+          <button data-inc="${m.id}" aria-label="Tambah ${esc(m.name)}">+</button>
+          <button class="del" data-del="${m.id}" aria-label="Hapus ${esc(m.name)}">✕</button>
+        </div>
+        <div class="s">${rp(m.price)} × ${qty} = ${rp(m.price*qty)}</div>
+      </div>`).join('') : '<div class="empty">Keranjang masih kosong. Pilih menu lalu tekan "Tambah".</div>';
+    $('total').textContent = rp(total);
+    $('fabCount').textContent = count;
+    $('orderBtn').disabled = !lines.length;
+    save();
+  }
+  const add = id => { cart[id] = (cart[id]||0) + 1; renderCart(); };
+
+  function order(){
+    const lines = cartLines();
+    if(!lines.length) return;
+    let num = wa.replace(/\D/g,'');
+    if(num.startsWith('0')) num = '62' + num.slice(1);
+    if(num.length < 8){ toast('Isi nomor WhatsApp penjual dulu.'); $('wa').focus(); return; }
+    const total = lines.reduce((s,l) => s + l.m.price*l.qty, 0);
+    const text = 'Halo MAKAN JOSJIS, saya ingin memesan:\n\n' +
+      lines.map((l,i) => `${i+1}. ${l.m.name} × ${l.qty} = ${rp(l.m.price*l.qty)}`).join('\n') +
+      `\n\n*Total: ${rp(total)}*\n\nTerima kasih!`;
+    window.open(`https://wa.me/${num}?text=${encodeURIComponent(text)}`, '_blank');
+  }
+
+  /* ---------- Penjual ---------- */
+  function renderManage(){
+    $('manage').innerHTML = menu.map(m => `
+      <div class="mrow">
+        <div class="t">${esc(m.name)} <small>· ${m.cat==='minuman'?'Minuman':'Makanan'}</small></div>
+        <div class="mctl">
+          <input type="number" min="0" step="500" value="${m.price}" data-price="${m.id}" aria-label="Harga ${esc(m.name)}">
+          <button class="stat ${m.ok?'ok':'no'}" data-toggle="${m.id}">${m.ok?'Tersedia':'Habis'}</button>
+          <button class="ghost danger" data-remove="${m.id}">Hapus</button>
+        </div>
+      </div>`).join('') || '<div class="empty">Belum ada menu.</div>';
+  }
+  function refresh(){ renderMenu(); renderCart(); renderManage(); }
+
+  /* ---------- Events ---------- */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    const d = b.dataset;
+    if(d.add){ add(d.add); toast('Ditambahkan ke keranjang'); }
+    else if(d.inc){ add(d.inc); }
+    else if(d.dec){ cart[d.dec] = (cart[d.dec]||0) - 1; if(cart[d.dec] < 1) delete cart[d.dec]; renderCart(); }
+    else if(d.del){ delete cart[d.del]; renderCart(); }
+    else if(d.toggle){ const m = menu.find(x => x.id===d.toggle); m.ok = !m.ok; save(); refresh(); }
+    else if(d.remove){
+      const m = menu.find(x => x.id===d.remove);
+      if(confirm(`Hapus "${m.name}" dari daftar menu?`)){ menu = menu.filter(x => x.id!==m.id); delete cart[m.id]; save(); refresh(); }
+    }
+  });
+  document.addEventListener('change', e => {
+    const id = e.target.dataset.price; if(!id) return;
+    const v = parseInt(e.target.value, 10);
+    const m = menu.find(x => x.id===id);
+    if(isNaN(v) || v < 0){ e.target.value = m.price; return; }
+    m.price = v; save(); refresh(); toast('Harga diperbarui');
+  });
+  $('q').addEventListener('input', e => { query = e.target.value; renderMenu(); });
+  $('wa').value = wa;
+  $('wa').addEventListener('input', e => { wa = e.target.value; write(KEY.wa, wa); });
+  $('orderBtn').addEventListener('click', order);
+  $('fab').addEventListener('click', () => $('cart').classList.add('open'));
+  $('closeCart').addEventListener('click', () => $('cart').classList.remove('open'));
+  $('sellerToggle').addEventListener('click', e => {
+    const s = $('seller'); const on = s.classList.toggle('show');
+    e.target.setAttribute('aria-expanded', on); e.target.textContent = on ? 'Tutup Mode Penjual' : 'Mode Penjual';
+    if(on) s.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  $('addForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('fName').value.trim(); const price = parseInt($('fPrice').value, 10);
+    if(!name || isNaN(price) || price < 0){ toast('Nama dan harga wajib diisi dengan benar.'); return; }
+    menu.push({id:'u'+Date.now(), name, cat:$('fCat').value, price, img:$('fImg').value.trim(), emoji:'', ok:true});
+    save(); refresh(); e.target.reset(); toast(`"${name}" ditambahkan ke menu`);
+  });
+  $('resetAll').addEventListener('click', () => {
+    if(confirm('Kembalikan ke daftar menu awal? Menu tambahan dan status Habis akan hilang.')){
+      menu = DEFAULT_MENU.map(m => ({...m})); cart = {}; save(); refresh();
+    }
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>

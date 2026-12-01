@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/makan-josjis", "destination": "/", "permanent": false },
+    { "source": "/makan-josjis.html", "destination": "/", "permanent": false }
+  ]
+}
